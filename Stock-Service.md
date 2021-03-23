@@ -1,0 +1,176 @@
+##  Requesting Prices
+
+### Current
+Returns the latest price data available
+
+`/equity/current/{ticker}`
+
+Response:
+```
+{
+  price(number): Last available price
+}
+```
+Example request:
+`/equity/current/twtr`
+```
+{
+  price: 65.27
+}
+```
+
+### Intraday
+Returns the price data for the day (or last available day in case of weekends)
+
+`/equity/intraday/{ticker}`
+
+Response:
+```
+{
+  {time}(number): Price at time
+}
+```
+Example request:
+`/equity/intraday/twtr`
+```
+{
+  "09:30": 65.18,
+  "09:31": 65.068,
+  "09:32": 64.926,
+  "09:33": 65.235,
+  "09:34": 65.28,
+  "09:35": 65.198,
+...
+}
+```
+
+
+### Historical
+Returns the price data for the given time frame
+
+`/equity/historical/{ticker}?timeframe={timeframe}`
+
+timeframe must be in `['5d', '1m', '6m', 'ytd', '1y', '5y']`
+
+Response:
+```
+{
+  {time}(number): Price at time
+}
+```
+Example request:
+`/equity/historical/twtr?timeframe=1m`
+```
+{
+  "2021-02-23": 73.17,
+  "2021-02-24": 71.92,
+  "2021-02-25": 74.59,
+  "2021-02-26": 77.06,
+  "2021-03-01": 77.63,
+  "2021-03-02": 73.67,
+  "2021-03-03": 70.86,
+  "2021-03-04": 66.75,
+  "2021-03-05": 66.95,
+  "2021-03-08": 63.48,
+  "2021-03-09": 67.52,
+  "2021-03-10": 64.83,
+  "2021-03-11": 68.46,
+  "2021-03-12": 68.1,
+  "2021-03-15": 70.28,
+  "2021-03-16": 69.25,
+  "2021-03-17": 70.2,
+  "2021-03-18": 66.72,
+  "2021-03-19": 66.23,
+  "2021-03-22": 65.21
+}
+```
+
+## Requesting Information
+
+### Statistics
+Returns statistics for an equity
+
+`/equity/statistics/{ticker}`
+
+Response:
+
+_Currently includes other extraneous fields, just ignore for now_
+```
+{
+  "peRatio"(number),
+  "dividend"(number),
+  "tickerSymbol"(string),
+  "__v"(number),
+  "askPrice"(number),
+  "avgVolume"(number),
+  "beta"(number),
+  "bidPrice"(number),
+  "currentPrice"(number),
+  "dayHigh"(number),
+  "dayLow"(number),
+  "earningsDate"(date),
+  "eps"(number),
+  "equityName"(string),
+  "exDividend"(number),
+  "marketCap"(number),
+  "openPrice"(number),
+  "percentChange"(number),
+  "previousClose"(number)1,
+  "time"(date),
+  "volume"(number),
+  "week52High"(number),
+  "week52Low"(number)
+}
+```
+
+Example request:
+`/equity/statistics/twtr`
+
+```
+{
+  "peRatio": -45.83157108280366,
+  "dividend": 0,
+  "_id": "6058085f8ecf8b81f934319a",
+  "tickerSymbol": "twtr",
+  "__v": 0,
+  "askPrice": 81,
+  "avgVolume": 22957837,
+  "beta": 1.236305599208382,
+  "bidPrice": 65.01,
+  "currentPrice": 65.07,
+  "dayHigh": null,
+  "dayLow": null,
+  "earningsDate": "2021-02-09T00:00:00.000Z",
+  "eps": -1.44,
+  "equityName": "Twitter Inc",
+  "exDividend": null,
+  "marketCap": 52047523742,
+  "openPrice": null,
+  "percentChange": -0.00215,
+  "previousClose": 65.21,
+  "time": "2021-03-23T15:51:21.891Z",
+  "volume": 218993,
+  "week52High": 80.75,
+  "week52Low": 22.36
+}
+```
+
+### Tickers
+Returns whether or not a ticker is a valid tracked ticker
+
+`/equity/tickers/{ticker}`
+
+Response:
+```
+{
+  exists(boolean): True if ticker is valid
+}
+```
+Example request:
+`/equity/tickers/twtr`
+```
+{
+  "exists": true
+}
+```
+
