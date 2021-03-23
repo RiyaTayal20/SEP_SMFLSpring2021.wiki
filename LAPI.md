@@ -128,6 +128,7 @@
     **Content:** `{ error : "Incorrect params" }`
 
 * **Sample Call:**
+```
 {
     "leagueName": "My Awesome League",
     "leagueKey": "secretkey123",
@@ -138,3 +139,4 @@
         "maxPlayers": 5,
     }
 }
+```
