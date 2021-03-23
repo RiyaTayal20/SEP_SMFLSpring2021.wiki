@@ -93,6 +93,10 @@
 * **Method:**
 
   `POST`
+
+*  **Headers**
+   
+   Bearer token in authorization header. (Ex: Authorization: 'Bearer ' + token)
   
 *  **URL Params**
 
@@ -140,3 +144,189 @@
     }
 }
 ```
+
+**Join League**
+----
+  Allows an authenticated user to join a league and returns league json object. Initializes an empty portfolio with each new user.
+
+* **URL**
+
+  /league/join
+
+* **Method:**
+
+  `POST`
+
+*  **Headers**
+
+    Bearer token in Authorization header. (See above)
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+  **Required**
+
+  `leagueName`: String, league name
+  `leagueKey`: String, associated league key, if applicable, otherwise exclude this param
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ 'Successfully joined league! ({leagueName}) }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : 'Cannot join league that you are already a part of! ({leagueName}) }`
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ error : 'Cannot join league since it is full! ({leagueName}) }`
+
+* **Sample Call:**
+```
+{
+    "leagueName": "My Awesome League",
+    "leagueKey": "secretkey123"
+}
+```
+
+**Leave League**
+----
+  Allows an authenticated user to leave a league and returns league json object. Removes associated portfolio in said league.
+
+* **URL**
+
+  /league/leave
+
+* **Method:**
+
+  `POST`
+
+*  **Headers**
+
+    Bearer token in Authorization header. (See above)
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+  **Required**
+
+  `leagueName`: String, league name
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ 'Successfully left league! ({leagueName}) }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+* **Sample Call:**
+```
+{
+    "leagueName": "My Awesome League",
+}
+```
+
+**Get All Leagues**
+----
+  Get all league objects in the database.
+
+* **URL**
+
+  /league/find
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {all the leagues} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+
+**Get League Names**
+----
+  Get all league names from the database.
+
+* **URL**
+
+  /league/names
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {all the league names} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+
+**Get League by Name**
+----
+  Get a league by specifying a league name. Returns a league object.
+
+* **URL**
+
+  /league/findleague
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+     `leagueName`: String, league name
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {league object} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
