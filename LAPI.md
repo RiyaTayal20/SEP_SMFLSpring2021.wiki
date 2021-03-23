@@ -330,3 +330,55 @@
 
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
+
+# Trade
+
+**Make**
+----
+  Execute a trade in a league of the user's choice. Returns relevant portfolio.
+
+* **URL**
+
+  /trade/submit
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+   **Required**
+  
+     `leagueName`: String, league name to perform trade in
+     `orderType`: String, type of order to execute. For now, you can specify marketBuy and marketSell.
+     `quantity`: Number, quantity of shares to buy
+     `tickerSymbol`: String, ticker to specify which share to buy
+     `expiryDate`: Date, date and time when the outstanding order should expire
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {portfolio object} }`
+ 
+* **Error Response:**
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ error: 'Insufficient cash for transaction'}`
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+* **Sample Call:**
+```
+{
+    "leagueName": "My Awesome League",
+    "orderType": "marketBuy",
+    "quantity": 1,
+    "tickerSymbol": "GME",
+    "expiryDate": "2022-04-23T18:25:43"
+}
+```
