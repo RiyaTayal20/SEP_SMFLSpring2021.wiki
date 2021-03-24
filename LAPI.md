@@ -19,6 +19,7 @@
 * **Data Params**
 
   `username`: String, user's desired username
+
   `email`: String, user's email
   `password`: String, user's desired password
 
