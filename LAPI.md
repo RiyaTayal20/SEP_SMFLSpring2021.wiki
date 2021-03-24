@@ -35,8 +35,8 @@
 * **Sample Call:**
 ```
 {
-    "username": "username123",
-    "email": "email123@gmail.com",
+    "username": "username123", <br>
+    "email": "email123@gmail.com", <br>
     "password": "password123"
 }
 ```
