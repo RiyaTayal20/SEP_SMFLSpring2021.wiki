@@ -372,13 +372,15 @@
      None
 
 * **Data Params**
+
+     None
   
    **Required**
   
-     `leagueName`: String, league name to perform trade in
-     `orderType`: String, type of order to execute. For now, you can specify marketBuy and marketSell.
-     `quantity`: Number, quantity of shares to buy
-     `tickerSymbol`: String, ticker to specify which share to buy
+     `leagueName`: String, league name to perform trade in <br>
+     `orderType`: String, type of order to execute. For now, you can specify marketBuy and marketSell. <br>
+     `quantity`: Number, quantity of shares to buy <br>
+     `tickerSymbol`: String, ticker to specify which share to buy <br>
      `expiryDate`: Date, date and time when the outstanding order should expire
 
 * **Success Response:**
