@@ -355,7 +355,7 @@
 
 # Trade
 
-**Make**
+**Make Trade**
 ----
   Execute a trade in a league of the user's choice. Returns relevant portfolio.
 
