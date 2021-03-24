@@ -60,6 +60,7 @@
 * **Data Params**
 
   `username`: String, username
+
   `password`: String, password
 
 * **Success Response:**
