@@ -18,9 +18,8 @@
 
 * **Data Params**
 
-  `username`: String, user's desired username
-
-  `email`: String, user's email
+  `username`: String, user's desired username <br>
+  `email`: String, user's email <br>
   `password`: String, user's desired password
 
 * **Success Response:**
