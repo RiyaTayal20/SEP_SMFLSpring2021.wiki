@@ -80,6 +80,32 @@
 }
 ```
 
+**Get League by User**
+----
+  Gets all leagues that a user is a part of. Returns an empty array if there are no leagues found.
+
+* **URL**
+
+  /user/:username/league
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `username`: String, username
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {list of League objects} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error : "League(s) not found" }`
+
 # League
 
 **Create League**
@@ -245,7 +271,7 @@
 
 * **URL**
 
-  /league/find
+  /league/find/all
 
 * **Method:**
 
@@ -276,7 +302,7 @@
 
 * **URL**
 
-  /league/names
+  /league/find/names
 
 * **Method:**
 
@@ -307,7 +333,7 @@
 
 * **URL**
 
-  /league/findleague
+  /league/find/:leagueName
 
 * **Method:**
 
@@ -315,10 +341,6 @@
   
 *  **URL Params**
 
-     None
-
-* **Data Params**
-  
      `leagueName`: String, league name
 
 * **Success Response:**
