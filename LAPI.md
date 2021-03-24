@@ -59,8 +59,7 @@
 
 * **Data Params**
 
-  `username`: String, username
-
+  `username`: String, username <br>
   `password`: String, password
 
 * **Success Response:**
@@ -133,18 +132,18 @@
   
   **Required**
 
-  `leagueName`: String, desired league name
-  `settings`: Object, object that contains settings params
-  `settings.balance`: Number, balance that everyone in the league starts out with
-  `settings.endDate`: Date, date at which the league expires and is disbanded
+  `leagueName`: String, desired league name <br>
+  `settings`: Object, object that contains settings params <br>
+  `settings.balance`: Number, balance that everyone in the league starts out with <br>
+  `settings.endDate`: Date, date at which the league expires and is disbanded <br>
   `settings.maxPlayers`: Number, max players that are allowed in the league
 
   **Other**
 
-  `leagueKey`: String, specifies a key that is essentially used a password to join a league. defaults to empty string.
-  `settings.aiPlayer`: String, number of ai players that will be added to the league.
-  `settings.public`: Bool, league visibility; whether a league key is required or not. defaults to false. When this is false, `leagueKey` must be set.
-  `settings.commissionPercent`: Number, specifies commission percentage which is deducted as part of a transaction. defaults to 0.
+  `leagueKey`: String, specifies a key that is essentially used a password to join a league. defaults to empty string. <br>
+  `settings.aiPlayer`: String, number of ai players that will be added to the league. <br>
+  `settings.public`: Bool, league visibility; whether a league key is required or not. defaults to false. When this is false, `leagueKey` must be set. <br>
+  `settings.commissionPercent`: Number, specifies commission percentage which is deducted as part of a transaction. defaults to 0. <br>
   `settings.tradeLimit`: Number, number of trades allowed within a trading day. defaults to 0.
 
 
@@ -196,7 +195,7 @@
   
   **Required**
 
-  `leagueName`: String, league name
+  `leagueName`: String, league name <br>
   `leagueKey`: String, associated league key, if applicable, otherwise exclude this param
 
 * **Success Response:**
