@@ -6,7 +6,7 @@
 
 * **URL**
 
-  /user/register
+  `/user/register`
 
 * **Method:**
 
@@ -47,7 +47,7 @@
 
 * **URL**
 
-  /user/login
+  `/user/login`
 
 * **Method:**
 
@@ -86,7 +86,7 @@
 
 * **URL**
 
-  /user/:username/league
+  `/user/:username/league`
 
 * **Method:**
 
@@ -114,7 +114,7 @@
 
 * **URL**
 
-  /league/create
+  `/league/create`
 
 * **Method:**
 
@@ -177,7 +177,7 @@
 
 * **URL**
 
-  /league/join
+  `/league/join`
 
 * **Method:**
 
@@ -228,7 +228,7 @@
 
 * **URL**
 
-  /league/leave
+  `/league/leave`
 
 * **Method:**
 
@@ -271,7 +271,7 @@
 
 * **URL**
 
-  /league/disband
+  `/league/disband`
 
 * **Method:**
 
@@ -320,7 +320,7 @@
 
 * **URL**
 
-  /league/find/all
+  `/league/find/all`
 
 * **Method:**
 
@@ -351,7 +351,7 @@
 
 * **URL**
 
-  /league/find/names
+  `/league/find/names`
 
 * **Method:**
 
@@ -382,7 +382,7 @@
 
 * **URL**
 
-  /league/find/:leagueName
+  `/league/find/:leagueName`
 
 * **Method:**
 
@@ -410,7 +410,7 @@
 
 * **URL**
 
-  /trade/submit
+  `/trade/submit`
 
 * **Method:**
 

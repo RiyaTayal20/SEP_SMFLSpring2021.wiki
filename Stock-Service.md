@@ -1,17 +1,47 @@
-##  Requesting Prices
+#  Stock Services
 
-### Current
-Returns the latest price data available
+**Request Current Price**
+---
+  Returns the latest price data available for a ticker
 
-`/equity/current/{ticker}`
+* **URL**
 
-Response:
+  `/equity/current/:ticker`
+
+* **Method:**
+
+  `POST`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+
+  `username`: String, user's desired username <br>
+  `email`: String, user's email <br>
+  `password`: String, user's desired password
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {savedUser} }`
+ 
+* **Error Response:**
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : "Invalid email/password" }`
+
+* **Sample Call:**
+**URL:** 
+
+**Response:**
 ```
 {
   price(number): Last available price
 }
 ```
-Example request:
+**Example request:**
 `/equity/current/twtr`
 ```
 {
@@ -19,18 +49,19 @@ Example request:
 }
 ```
 
-### Intraday
-Returns the price data for the day (or last available day in case of weekends)
+**Request Intraday Price**
+---
+Returns a ticker's price data for the day (or last available day in case of weekends)
 
-`/equity/intraday/{ticker}`
+**URL:** `/equity/intraday/{ticker}`
 
-Response:
+**Response:**
 ```
 {
   {time}(number): Price at time
 }
 ```
-Example request:
+**Example request:**
 `/equity/intraday/twtr`
 ```
 {
@@ -45,20 +76,21 @@ Example request:
 ```
 
 
-### Historical
-Returns the price data for the given time frame
+**Request Historical Data**
+---
+Returns the price data for the given ticker and time frame
 
-`/equity/historical/{ticker}?timeframe={timeframe}`
+**URL:** `/equity/historical/{ticker}?timeframe={timeframe}`
 
 timeframe must be in `['5d', '1m', '6m', 'ytd', '1y', '5y']`
 
-Response:
+**Response:**
 ```
 {
   {time}(number): Price at time
 }
 ```
-Example request:
+**Example request:**
 `/equity/historical/twtr?timeframe=1m`
 ```
 {
@@ -85,16 +117,16 @@ Example request:
 }
 ```
 
-## Requesting Information
-
-### Statistics
+**Request Ticker Statistics**
+---
 Returns statistics for an equity
 
-`/equity/statistics/{ticker}`
+**URL:** `/equity/statistics/{ticker}`
 
-Response:
+**Response:**
 
-_Currently includes other extraneous fields, just ignore for now_
+_<div align="center">(Currently includes other extraneous fields, just ignore for now)</div>_
+
 ```
 {
   "peRatio"(number),
@@ -123,7 +155,7 @@ _Currently includes other extraneous fields, just ignore for now_
 }
 ```
 
-Example request:
+**Example request:**
 `/equity/statistics/twtr`
 
 ```
@@ -155,18 +187,19 @@ Example request:
 }
 ```
 
-### Tickers
+**Validate Ticker**
+---
 Returns whether or not a ticker is a valid tracked ticker
 
-`/equity/tickers/{ticker}`
+**URL:** `/equity/tickers/{ticker}`
 
-Response:
+**Response:**
 ```
 {
   exists(boolean): True if ticker is valid
 }
 ```
-Example request:
+**Example request:**
 `/equity/tickers/twtr`
 ```
 {
