@@ -35,7 +35,7 @@
   `/equity/current/twtr`
 ```
 {
-  price: 65.27
+  "price": 65.27
 }
 ```
 <!-- Intraday-->
