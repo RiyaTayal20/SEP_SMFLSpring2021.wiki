@@ -281,7 +281,7 @@ Returns whether or not a ticker is a valid tracked ticker
  
 * **Error Response:**
 
-  * **Code:** 503  BAD REQUEST <br />
+  * **Code:** 503 SERVICE UNAVAILABLE <br />
     **Content:** `{ "error" : "Unable to access database" }`
 
 * **Sample Call:**
