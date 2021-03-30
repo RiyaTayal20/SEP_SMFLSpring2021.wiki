@@ -1,5 +1,5 @@
 #  Stock Services
-
+<!-- Current-->
 **Request Current Price**
 ---
   Returns the latest price data available for a ticker
@@ -10,7 +10,7 @@
 
 * **Method:**
 
-  `POST`
+  `GET`
   
 *  **URL Params**
 
@@ -18,51 +18,60 @@
 
 * **Data Params**
 
-  `username`: String, user's desired username <br>
-  `email`: String, user's email <br>
-  `password`: String, user's desired password
+     None
 
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ {savedUser} }`
+    **Content:** `{ price(number): Last available price }`
  
 * **Error Response:**
 
-  * **Code:** 422 UNPROCESSABLE ENTRY <br />
-    **Content:** `{ error : "Invalid email/password" }`
+  * **Code:** 400  BAD REQUEST <br />
+    **Content:** `{ error : {err} }`
 
 * **Sample Call:**
-**URL:** 
-
-**Response:**
-```
-{
-  price(number): Last available price
-}
-```
-**Example request:**
-`/equity/current/twtr`
+  
+  `/equity/current/twtr`
 ```
 {
   price: 65.27
 }
 ```
-
+<!-- Intraday-->
 **Request Intraday Price**
 ---
-Returns a ticker's price data for the day (or last available day in case of weekends)
+  Returns a ticker's price data for the day (or last available day in case of weekends)
 
-**URL:** `/equity/intraday/{ticker}`
+* **URL**
 
-**Response:**
-```
-{
-  {time}(number): Price at time
-}
-```
-**Example request:**
-`/equity/intraday/twtr`
+  `/equity/intraday/:ticker`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {time}(number): Price at time }`
+ 
+* **Error Response:**
+
+  * **Code:** 400  BAD REQUEST <br />
+    **Content:** `{ error : {err} }`
+
+* **Sample Call:**
+
+  `/equity/intraday/twtr`
 ```
 {
   "09:30": 65.18,
@@ -75,23 +84,45 @@ Returns a ticker's price data for the day (or last available day in case of week
 }
 ```
 
-
+<!--Historical-->
 **Request Historical Data**
 ---
 Returns the price data for the given ticker and time frame
 
-**URL:** `/equity/historical/{ticker}?timeframe={timeframe}`
+* **URL**
+  
+  `/equity/historical/{ticker}?timeframe={timeframe}`
 
-timeframe must be in `['5d', '1m', '6m', 'ytd', '1y', '5y']`
+    timeframe must be in `['5d', '1m', '6m', 'ytd', '1y', '5y']`
 
-**Response:**
-```
-{
-  {time}(number): Price at time
-}
-```
-**Example request:**
-`/equity/historical/twtr?timeframe=1m`
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {time}(number): Price at time }`
+ 
+* **Error Response:**
+
+  * **Code:** 400  BAD REQUEST <br />
+    **Content:** `{ Invalid timeframe }`
+
+  * **Code:** 400  BAD REQUEST <br />
+    **Content:** `{ error : {err} }`
+
+* **Sample Call:**
+
+  `/equity/historical/twtr?timeframe=1m`
 ```
 {
   "2021-02-23": 73.17,
@@ -121,42 +152,64 @@ timeframe must be in `['5d', '1m', '6m', 'ytd', '1y', '5y']`
 ---
 Returns statistics for an equity
 
-**URL:** `/equity/statistics/{ticker}`
+* **URL**
+  
+  `/equity/statistics/:ticker`
 
-**Response:**
+* **Method:**
 
-_<div align="center">(Currently includes other extraneous fields, just ignore for now)</div>_
+  `GET`
+  
+*  **URL Params**
 
-```
-{
-  "peRatio"(number),
-  "dividend"(number),
-  "tickerSymbol"(string),
-  "__v"(number),
-  "askPrice"(number),
-  "avgVolume"(number),
-  "beta"(number),
-  "bidPrice"(number),
-  "currentPrice"(number),
-  "dayHigh"(number),
-  "dayLow"(number),
-  "earningsDate"(date),
-  "eps"(number),
-  "equityName"(string),
-  "exDividend"(number),
-  "marketCap"(number),
-  "openPrice"(number),
-  "percentChange"(number),
-  "previousClose"(number)1,
-  "time"(date),
-  "volume"(number),
-  "week52High"(number),
-  "week52Low"(number)
-}
-```
+     None
 
-**Example request:**
-`/equity/statistics/twtr`
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:**
+    _<div align="center">
+    (Currently includes other extraneous fields, just ignore for now)</div>_
+    ```
+    {
+      "peRatio"(number),
+      "dividend"(number),
+      "tickerSymbol"(string),
+      "__v"(number),
+      "askPrice"(number),
+      "avgVolume"(number),
+      "beta"(number),
+      "bidPrice"(number),
+      "currentPrice"(number),
+      "dayHigh"(number),
+      "dayLow"(number),
+      "earningsDate"(date),
+      "eps"(number),
+      "equityName"(string),
+      "exDividend"(number),
+      "marketCap"(number),
+      "openPrice"(number),
+      "percentChange"(number),
+      "previousClose"(number),
+      "time"(date),
+      "volume"(number),
+      "week52High"(number),
+      "week52Low"(number)
+    }
+    ```
+ 
+* **Error Response:**
+
+  * **Code:** 400  BAD REQUEST <br />
+    **Content:** `{ error : {err} }`
+
+* **Sample Call:**
+
+  `/equity/statistics/twtr`
 
 ```
 {
@@ -191,16 +244,35 @@ _<div align="center">(Currently includes other extraneous fields, just ignore fo
 ---
 Returns whether or not a ticker is a valid tracked ticker
 
-**URL:** `/equity/tickers/{ticker}`
+* **URL**
+  
+  `/equity/tickers/:ticker`
 
-**Response:**
-```
-{
-  exists(boolean): True if ticker is valid
-}
-```
-**Example request:**
-`/equity/tickers/twtr`
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ exists(boolean): True if ticker is valid }`
+ 
+* **Error Response:**
+
+  * **Code:** 503  BAD REQUEST <br />
+    **Content:** `{ error : 'Unable to access database' }`
+
+* **Sample Call:**
+
+  `/equity/tickers/twtr`
 ```
 {
   "exists": true
