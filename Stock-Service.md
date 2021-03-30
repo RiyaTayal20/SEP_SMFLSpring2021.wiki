@@ -23,12 +23,12 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ price(number): Last available price }`
+    **Content:** `{ "price": (number) }`
  
 * **Error Response:**
 
   * **Code:** 400  BAD REQUEST <br />
-    **Content:** `{ error : {err} }`
+    **Content:** `{ "error" : {err} }`
 
 * **Sample Call:**
   
@@ -62,12 +62,19 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ {time}(number): Price at time }`
+    **Content:** 
+    ```
+    { 
+      {time1}: (number),
+      {time2}: (number),
+      ...
+    }
+    ```
  
 * **Error Response:**
 
   * **Code:** 400  BAD REQUEST <br />
-    **Content:** `{ error : {err} }`
+    **Content:** `{ "error" : {err} }`
 
 * **Sample Call:**
 
@@ -80,7 +87,7 @@
   "09:33": 65.235,
   "09:34": 65.28,
   "09:35": 65.198,
-...
+  ...
 }
 ```
 
@@ -91,7 +98,7 @@ Returns the price data for the given ticker and time frame
 
 * **URL**
   
-  `/equity/historical/{ticker}?timeframe={timeframe}`
+  `/equity/historical/:ticker?timeframe={timeframe}`
 
     timeframe must be in `['5d', '1m', '6m', 'ytd', '1y', '5y']`
 
@@ -110,7 +117,14 @@ Returns the price data for the given ticker and time frame
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ {time}(number): Price at time }`
+    **Content:**
+    ```
+    { 
+      {time1}: (number),
+      {time2}: (number),
+      ...
+    }
+    ```
  
 * **Error Response:**
 
@@ -118,7 +132,7 @@ Returns the price data for the given ticker and time frame
     **Content:** `{ Invalid timeframe }`
 
   * **Code:** 400  BAD REQUEST <br />
-    **Content:** `{ error : {err} }`
+    **Content:** `{ "error" : {err} }`
 
 * **Sample Call:**
 
@@ -176,36 +190,36 @@ Returns statistics for an equity
     (Currently includes other extraneous fields, just ignore for now)</div>_
     ```
     {
-      "peRatio"(number),
-      "dividend"(number),
-      "tickerSymbol"(string),
-      "__v"(number),
-      "askPrice"(number),
-      "avgVolume"(number),
-      "beta"(number),
-      "bidPrice"(number),
-      "currentPrice"(number),
-      "dayHigh"(number),
-      "dayLow"(number),
-      "earningsDate"(date),
-      "eps"(number),
-      "equityName"(string),
-      "exDividend"(number),
-      "marketCap"(number),
-      "openPrice"(number),
-      "percentChange"(number),
-      "previousClose"(number),
-      "time"(date),
-      "volume"(number),
-      "week52High"(number),
-      "week52Low"(number)
+      "peRatio":        (number),
+      "dividend":       (number),
+      "tickerSymbol":   (string),
+      "__v":            (number),
+      "askPrice":       (number),
+      "avgVolume":      (number),
+      "beta":           (number),
+      "bidPrice":       (number),
+      "currentPrice":   (number),
+      "dayHigh":        (number),
+      "dayLow":         (number),
+      "earningsDate":   (date),
+      "eps":            (number),
+      "equityName":     (string),
+      "exDividend":     (number),
+      "marketCap":      (number),
+      "openPrice":      (number),
+      "percentChange":  (number),
+      "previousClose":  (number),
+      "time":           (date),
+      "volume":         (number),
+      "week52High":     (number),
+      "week52Low":      (number)
     }
     ```
  
 * **Error Response:**
 
   * **Code:** 400  BAD REQUEST <br />
-    **Content:** `{ error : {err} }`
+    **Content:** `{ "error" : {err} }`
 
 * **Sample Call:**
 
@@ -263,12 +277,12 @@ Returns whether or not a ticker is a valid tracked ticker
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ exists(boolean): True if ticker is valid }`
+    **Content:** `{ "exists": (boolean) }`
  
 * **Error Response:**
 
   * **Code:** 503  BAD REQUEST <br />
-    **Content:** `{ error : 'Unable to access database' }`
+    **Content:** `{ "error" : "Unable to access database" }`
 
 * **Sample Call:**
 
