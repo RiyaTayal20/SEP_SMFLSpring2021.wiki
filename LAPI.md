@@ -265,6 +265,55 @@
 }
 ```
 
+**Disband League**
+----
+  Allows an authenticated league manager to delete a league entirely and returns a confirmation message.
+
+* **URL**
+
+  /league/disband
+
+* **Method:**
+
+  `POST`
+
+*  **Headers**
+
+    Bearer token in Authorization header. (See above)
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+  
+  **Required**
+
+  `leagueName`: String, league name
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ 'Successfully disbanded league! ({leagueName}) }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+    
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ Cannot disband league. User is not the league manager}`
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ Cannot disband league cleanly. Unknown Error occurred. {err}'}`
+
+* **Sample Call:**
+```
+{
+    "leagueName": "My Awesome League",
+}
+```
+
 **Get All Leagues**
 ----
   Get all league objects in the database.
