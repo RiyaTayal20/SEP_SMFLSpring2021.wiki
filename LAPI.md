@@ -1,4 +1,37 @@
+# Table of contents
+1. [User](#user)
+    
+    1.1 [Register User](#register)
+
+    1.2 [Login](#login)
+
+    1.3 [Get League by User](#getleaguebyuser)
+
+2. [League](#league)
+    
+    2.1 [Create League](#createleague)
+
+    2.2 [Join League](#joinleague)
+
+    2.3 [Leave League](#leaveleague)
+
+    2.4 [Disband League](#disbandleague)
+
+    2.5 [Get All Leagues](#getallleagues)
+
+    2.6 [Get All League Names](#getallleaguenames)
+
+    2.7 [Get League by Name](#getleaguebyname)
+
+3. [Trade](#trade)
+
+    3.1 [Make Trade](#maketrade)
+
+<div id='user'/>
+
 # User
+
+<div id='register'/>
 
 **Register User**
 ----
@@ -40,6 +73,7 @@
     "password": "password123"
 }
 ```
+<div id='login'/>
 
 **Login User**
 ----
@@ -80,6 +114,8 @@
 }
 ```
 
+<div id='getleaguebyuser'/>
+
 **Get League by User**
 ----
   Gets all leagues that a user is a part of. Returns an empty array if there are no leagues found.
@@ -106,7 +142,11 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error : "League(s) not found" }`
 
+<div id='league'/>
+
 # League
+
+<div id='createleague'/>
 
 **Create League**
 ----
@@ -170,6 +210,7 @@
     }
 }
 ```
+<div id='joinleague'/>
 
 **Join League**
 ----
@@ -221,6 +262,7 @@
     "leagueKey": "secretkey123"
 }
 ```
+<div id='leaveleague'/>
 
 **Leave League**
 ----
@@ -264,6 +306,7 @@
     "leagueName": "My Awesome League",
 }
 ```
+<div id='disbandleague'/>
 
 **Disband League**
 ----
@@ -313,6 +356,7 @@
     "leagueName": "My Awesome League",
 }
 ```
+<div id='getallleagues'/>
 
 **Get All Leagues**
 ----
@@ -344,6 +388,7 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
+<div id='getallleaguenames'/>
 
 **Get League Names**
 ----
@@ -375,6 +420,7 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
+<div id='getleaguebyname'/>
 
 **Get League by Name**
 ----
@@ -402,7 +448,11 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
+<div id='trade'/>
+
 # Trade
+
+<div id='maketrade'/>
 
 **Make Trade**
 ----

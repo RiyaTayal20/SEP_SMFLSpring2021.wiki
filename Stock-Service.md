@@ -1,5 +1,21 @@
-#  Stock Services
+1. [Stock Services](#stock)
+
+    1.1 [Request Current Price](#requestcurrent)
+
+    1.2 [Request Intraday Price](#requestintraday)
+
+    1.3 [Request Historical Data](#requesthistorical)
+
+    1.4 [Request Ticker Statistics](#requeststatistics)
+
+    1.5 [Validate Ticker](#validateticker)
+
+<div id='stock'/>
+
+# Stock Services
 <!-- Current-->
+<div id='requestcurrent'/>
+
 **Request Current Price**
 ---
   Returns the latest price data available for a ticker
@@ -38,7 +54,9 @@
   "price": 65.27
 }
 ```
+<div id='requestintraday'/>
 <!-- Intraday-->
+
 **Request Intraday Price**
 ---
   Returns a ticker's price data for the day (or last available day in case of weekends)
@@ -90,6 +108,7 @@
   ...
 }
 ```
+<div id='requesthistorical'/>
 
 <!--Historical-->
 **Request Historical Data**
@@ -161,6 +180,7 @@ Returns the price data for the given ticker and time frame
   "2021-03-22": 65.21
 }
 ```
+<div id='requeststatistics'/>
 
 **Request Ticker Statistics**
 ---
@@ -253,6 +273,7 @@ Returns statistics for an equity
   "week52Low": 22.36
 }
 ```
+<div id='validateticker'/>
 
 **Validate Ticker**
 ---
@@ -292,4 +313,3 @@ Returns whether or not a ticker is a valid tracked ticker
   "exists": true
 }
 ```
-
