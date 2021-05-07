@@ -10,6 +10,11 @@
 
     1.5 [Validate Ticker](#validateticker)
 
+2. [News Services](#news)
+
+    2.1 [Request News](#requestNews)
+
+#
 <div id='stock'/>
 
 # Stock Services
@@ -206,8 +211,7 @@ Returns statistics for an equity
 
   * **Code:** 200 <br />
     **Content:**
-    _<div align="center">
-    (Currently includes other extraneous fields, just ignore for now)</div>_
+    
     ```
     {
       "peRatio":        (number),
@@ -312,4 +316,83 @@ Returns whether or not a ticker is a valid tracked ticker
 {
   "exists": true
 }
+```
+
+#
+<div id='news'/>
+
+# News Services
+
+<div id='requestNews'/>
+
+**Request News**
+---
+Returns news data given an equity
+
+* **URL**
+  
+  `/news/newsInfo/:ticker`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `ticker`: String, Equity Symbol
+
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** [ {News Objects} ]
+
+    News Object:
+    ```
+    {
+      "headline" : (string),
+      "source" : (string),
+      "image" : (url),
+      "url" : (url),
+      "date" : (date),
+    }
+    ```
+ 
+* **Error Response:**
+
+  * **Code:** 400  BAD REQUEST <br />
+    **Content:** `{ "error" : {err} }`
+
+* **Sample Call:**
+
+  `/news/newsInfo/AAPL`
+
+```
+[
+  {
+    "headline":"2021 iPad Pro: The best new features video - CNET",
+    "source":"CNET",
+    "image":"https://cloud.iexapis.com/v1/news/image/8993058e-2eab-4ce8-bdc8-9076c6522d31",
+    "url":"https://cloud.iexapis.com/v1/news/article/8993058e-2eab-4ce8-bdc8-9076c6522d31",
+    "date":"2021-05-07T12:00:03.000Z"
+  },
+  {
+    "headline":"Cathie Wood dimezza quota Apple, riduce Google e Fastly",
+    "source":"Investing.com Italy",
+    "image":"https://cloud.iexapis.com/v1/news/image/112cdbf3-1ddc-4f25-99d9-88dc371a4c61",
+    "url":"https://cloud.iexapis.com/v1/news/article/112cdbf3-1ddc-4f25-99d9-88dc371a4c61",
+    "date":"2021-05-07T10:05:25.000Z"
+  },
+  {
+    "headline":"Why Apple Customers Are Drilling Holes Into Their AirTags",
+    "source":"Benzinga",
+    "image":"https://cloud.iexapis.com/v1/news/image/0fe63ee8-d2d8-4a2c-8d11-47cd5c5e19e6",
+    "url":"https://cloud.iexapis.com/v1/news/article/0fe63ee8-d2d8-4a2c-8d11-47cd5c5e19e6",
+    "date":"2021-05-07T09:44:35.000Z"
+  },
+  ...
+]
 ```

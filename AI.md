@@ -1,5 +1,3 @@
-/ai/<endpoint>
-
 1. [AI Services](#ai)
 
     1.1 [Request Ticker Mean Reversion](#requestmean)
@@ -10,11 +8,13 @@
 
     1.4 [Request Ticker Candlesticks Data](#requestcandlesticks)
 
+#
 <div id='ai'/>
 
 # AI Services
 <!-- Current-->
 <div id='requestmean'/>
+
 **Request Ticker Mean Reversion**
 ---
   Returns the latest mean reversion data available for a ticker
@@ -148,6 +148,7 @@
 ```
 
 <div id='requestclose'/>
+
 **Request Ticker Close Prices**
 ---
   Returns (at most) 1 year of close price data for a ticker
@@ -202,6 +203,7 @@
 ```
 
 <div id='requestmomentum'/>
+
 **Request Ticker Momentum Data**
 ---
   Returns momentum graph data for a ticker
@@ -304,6 +306,7 @@
 }
 ```
 <div id='requestcandlesticks'/>
+
 **Request Ticker Candlesticks Data**
 ---
   Returns candlesticks graph data for a ticker
@@ -331,7 +334,7 @@
     ```
     Response:
     {
-        "data": [Candlesticks Objects],
+        "data": [ {Candlesticks Objects} ],
     }
 
     Candlesticks Object:

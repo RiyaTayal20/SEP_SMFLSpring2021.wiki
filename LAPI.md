@@ -6,6 +6,8 @@
     1.2 [Login](#login)
 
     1.3 [Get League by User](#getleaguebyuser)
+    
+    1.4 [Get all AI Players](#getAI)
 
 2. [League](#league)
     
@@ -16,17 +18,40 @@
     2.3 [Leave League](#leaveleague)
 
     2.4 [Disband League](#disbandleague)
+    
+    2.5 [Kick Player From League](#kick)
+    
+    2.6 [Give Money to Player](#donate)
 
-    2.5 [Get All Leagues](#getallleagues)
+    2.7 [Get All Leagues](#getallleagues)
 
-    2.6 [Get All League Names](#getallleaguenames)
+    2.8 [Get All League Names](#getallleaguenames)
 
-    2.7 [Get League by Name](#getleaguebyname)
+    2.9 [Get League By ID](#getleaguebyID)
+
+    2.10 [Get League by Name](#getleaguebyname)
+
+    2.11 [Get Portfolio](#getPortfolio)
+
+    2.12 [Get Specified Portfolio](#getSpecifiedPortfolio)
+
+    2.13 [Get Curated News](#curatedNews)
+
+    2.14 [Get Summary](#summary)
+
+    2.15 [Get Overview](#overview)
 
 3. [Trade](#trade)
 
     3.1 [Make Trade](#maketrade)
 
+4. [Tooltips](#tooltips)
+
+    4.1 [Get all Tooltips](#getAllTooltips)
+
+    4.2 [Get Tooltip](#getTooltip)
+
+#
 <div id='user'/>
 
 # User
@@ -65,7 +90,7 @@
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
     **Content:** `{ error : "Invalid email/password" }`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "username": "username123", <br>
@@ -106,7 +131,7 @@
   * **Code:** 401 UNAUTHORIZED <br />
     **Content:** `{ error : "Incorrect username/password" }`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "username": "username123",
@@ -132,6 +157,10 @@
 
      `username`: String, username
 
+*  **Data Params**
+
+     None
+
 * **Success Response:**
 
   * **Code:** 200 <br />
@@ -142,6 +171,39 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error : "League(s) not found" }`
 
+<div id='getAI'/>
+
+**Get All AI Players**
+----
+  Gets all AI players in all leagues (required to update AI portfolios)
+
+* **URL**
+
+  `/user/ai`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+*  **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {list of User objects} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ "League not found" }`
+
+#
 <div id='league'/>
 
 # League
@@ -197,7 +259,7 @@
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
     **Content:** `{ error : "Incorrect params" }`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "leagueName": "My Awesome League",
@@ -255,7 +317,7 @@
   * **Code:** 400 BAD REQUEST <br />
     **Content:** `{ error : 'Cannot join league since it is full! ({leagueName}) }`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "leagueName": "My Awesome League",
@@ -300,7 +362,7 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "leagueName": "My Awesome League",
@@ -350,12 +412,130 @@
   * **Code:** 422 UNPROCESSABLE ENTRY <br />
     **Content:** `{ Cannot disband league cleanly. Unknown Error occurred. {err}'}`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "leagueName": "My Awesome League",
 }
 ```
+
+<div id='kick'/>
+
+**Kick Player from League**
+----
+  Allows an authenticated league manager to kick a specific player from their league.
+
+* **URL**
+
+  `/league/:league/kick`
+
+* **Method:**
+
+  `POST`
+
+*  **Headers**
+
+    Bearer token in Authorization header. (See above)
+  
+*  **URL Params**
+
+     `league`: String, league name
+
+* **Data Params**
+  
+  **Required**
+
+  `username`: String, player to kick
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ Successfully kicked player {username} from {league}! }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ Error: 'League not found'}`
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ Error: 'Player to Kick not found'}`
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ Cannot kick player. User is not the league manager}`
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ Cannot kick the league manager from league}`
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ Cannot kick player cleanly. Unknown Error occurred. {err}'}`
+
+* **Sample Call:**
+
+`POST /league/MyAwesomeLeague/kick`
+```
+{
+    "username": "jscheire3",
+}
+```
+
+<div id='donate'/>
+
+**Give Money to Player**
+----
+  Allows an authenticated league manager to add money to a specific player who is in their league. Money is added directly to the specified user's portfolio as cash
+
+* **URL**
+
+  `/league/:league/donate`
+
+* **Method:**
+
+  `POST`
+
+*  **Headers**
+
+    Bearer token in Authorization header. (See above)
+  
+*  **URL Params**
+
+     `league`: String, league name
+
+* **Data Params**
+  
+  **Required**
+
+  `username`: String, player to kick,
+  `cash`: Number, amount to add to portfolio
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ Successfully gave $ {cash} to player {username} in {league}! }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ Error: 'League not found'}`
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ Error: 'Recipient player not found'}`
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ Cannot add money to player. User is not the league manager}`
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ Cannot give money to player cleanly. Unknown Error occurred. {err}'}`
+
+* **Sample Call:**
+
+`POST /league/MyAwesomeLeague/donate`
+```
+{
+    "username": "jscheire3",
+    "cash": 100,
+}
+```
+
 <div id='getallleagues'/>
 
 **Get All Leagues**
@@ -420,6 +600,38 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
+<div id='getleaguebyID'/>
+
+**Get League By ID**
+----
+  Get a league by its MongoDB ID
+
+* **URL**
+
+  `/league/findid/:id`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `id`: String, ID of league
+
+* **Data Params**
+  
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {League Object} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'Leagues not found'}`
+
 <div id='getleaguebyname'/>
 
 **Get League by Name**
@@ -448,6 +660,192 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
+
+<div id='getPortfolio'/>
+
+**Get Portfolio**
+----
+  Get the portfolio of the authenticated user for the league requested. Returns a portfolio object.
+
+* **URL**
+
+  `/league/portfolio/:league`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `league`: String, league name
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {Portfolio object} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ {error} }`
+
+
+<div id='getSpecifiedPortfolio'/>
+
+**Get Specified Portfolio**
+----
+  Get the portfolio of a user for the league requested. Returns a portfolio object.
+
+* **URL**
+
+  `/league/specifiedportfolio/:league/:username`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `league`: String, league name,
+     `username`: String, player whose portfolio we want
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {Portfolio object} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ {error} }`
+
+
+<div id='curatedNews'/>
+
+**Get Curated News**
+----
+  Get a curated news feed based on the user's holdings in a league
+
+* **URL**
+
+  `/league/news/:league/`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `league`: String, league name,
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {News objects} }`
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ {error} }`
+
+<div id='summary'/>
+
+**Get Summary**
+----
+  Get a summary based on the user's holdings in a league for the week and other player's performances.
+
+* **URL**
+
+  `/league/summary/:leagueName/`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `leagueName`: String, league name,
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** 
+    ```
+    {
+      "startAverage" : (number),
+      "endAverage" : (number),
+      "leaguePercentageReturn" : (number),
+      "leagueDollarReturn" : (number),
+      "leaguePercentageReturnDifference" : (number),
+      "leagueDollarReturnDifference" : (number),
+      "personalStartWorth" : (number),
+      "personalEndWorth" : (number),
+      "personalPercentageReturn" : (number),
+      "personalDollarReturn" : (number),
+      "dollarReturnRankings" : (number),
+      "percentageReturnRankings" : (number),
+      "dollarReturnPlace" : (number),
+      "percentageReturnPlace" : (number),
+      "SPPercentageReturn" : (number),
+      "SPReturnDifference" : (number),
+    }
+    ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League(s) not found'}`
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ {error} }`
+
+<div id='overview'/>
+
+**Get Overview**
+----
+  Get a updated prices of all user portfolios within the league. Get list of transactions within the league as well.
+
+* **URL**
+
+  `/league/overview/:leagueName/`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `leagueName`: String, league name,
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** 
+    ```
+    {
+      "portfolios" : [ {Portfolio Objects} ],
+      "transactions" : [ {Transaction Objects} ],
+    }
+    ```
+ 
+* **Error Response:**
+
+  * **Code:** 404 NOT FOUND <br />
+    **Content:** `{ error: 'League not found'}`
+
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ {error} }`
+
+#
 <div id='trade'/>
 
 # Trade
@@ -485,7 +883,7 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ {portfolio object} }`
+    **Content:** `{ {Portfolio Object} }`
  
 * **Error Response:**
 
@@ -495,7 +893,7 @@
   * **Code:** 404 NOT FOUND <br />
     **Content:** `{ error: 'League not found'}`
 
-* **Sample Call:**
+* **Sample Call Body:**
 ```
 {
     "leagueName": "My Awesome League",
@@ -505,3 +903,72 @@
     "expiryDate": "2022-04-23T18:25:43"
 }
 ```
+
+#
+<div id='tooltips'/>
+
+# Tooltips
+
+<div id='getAllTooltips'/>
+
+**Get all Tooltips**
+----
+  Returns all tooltips from the database
+
+* **URL**
+
+  `/tooltips/`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     None
+
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {Tooltip Object}, ... }`
+ 
+* **Error Response:**
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : "Database error" }`
+
+<div id='getTooltip'/>
+
+**Get Tooltip**
+----
+  Returns all tooltips from the database
+
+* **URL**
+
+  `/tooltips/:term`
+
+* **Method:**
+
+  `GET`
+  
+*  **URL Params**
+
+     `term`: String, Word to Define
+
+* **Data Params**
+
+     None
+
+* **Success Response:**
+
+  * **Code:** 200 <br />
+    **Content:** `{ {Tooltip Object} }`
+ 
+* **Error Response:**
+
+  * **Code:** 422 UNPROCESSABLE ENTRY <br />
+    **Content:** `{ error : "Database error" }`
